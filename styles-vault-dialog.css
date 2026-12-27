@@ -1,0 +1,246 @@
+/* =========================================================
+   THE 13TH FLOOR — vault dialog
+   ========================================================= */
+
+.vault-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--night);
+  color: var(--cloud);
+}
+
+.vault-dialog::backdrop {
+  background: var(--night);
+}
+
+.vault-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: clamp(62px, 5.5vw, 76px) clamp(18px, 5vw, 56px) clamp(24px, 3vw, 36px);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 82% 58% at 50% 102%, rgba(255, 62, 147, 0.45), transparent 64%),
+    radial-gradient(ellipse 68% 48% at 50% -8%, rgba(255, 190, 90, 0.2), transparent 62%),
+    linear-gradient(180deg, #070C1A 0%, #050912 55%, #100A18 100%);
+}
+
+.vault-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 46%;
+  width: 170vmax;
+  height: 170vmax;
+  background: repeating-conic-gradient(from 0deg, transparent 0deg 11deg, rgba(243, 209, 136, 0.07) 11deg 12deg);
+  transform: translate(-50%, -50%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.vault-stage.is-open::before {
+  animation: vault-rays 44s linear infinite;
+}
+
+.vault-stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 46%;
+  width: min(78vw, 520px);
+  aspect-ratio: 1;
+  border: 2px dashed rgba(243, 209, 136, 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@keyframes vault-rays {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.vault-close {
+  position: fixed;
+  top: clamp(12px, 2.4vw, 22px);
+  right: clamp(12px, 2.4vw, 22px);
+  z-index: 40;
+  padding: 10px 16px;
+  border: 1.5px solid rgba(243, 209, 136, 0.42);
+  border-radius: 999px;
+  background: rgba(8, 10, 20, 0.72);
+  color: var(--gold-bright);
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.vault-close:hover {
+  border-color: var(--gold-bright);
+  background: rgba(243, 209, 136, 0.14);
+}
+
+.vault-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+
+.vault-door {
+  position: relative;
+  background:
+    linear-gradient(90deg, transparent 0 9%, rgba(243, 209, 136, 0.16) 9% 9.4%, transparent 9.4% 90.6%, rgba(243, 209, 136, 0.16) 90.6% 91%, transparent 91%),
+    repeating-linear-gradient(180deg, transparent 0 88px, rgba(243, 209, 136, 0.08) 88px 90px),
+    linear-gradient(135deg, #111827 0%, #070A16 55%, #12101A 100%);
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.vault-door-left {
+  border-right: 2px solid rgba(243, 209, 136, 0.55);
+  box-shadow: inset -12px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.vault-door-right {
+  border-left: 2px solid rgba(243, 209, 136, 0.55);
+  box-shadow: inset 12px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.vault-stage.is-open .vault-door-left {
+  transform: translateX(-101%);
+}
+
+.vault-stage.is-open .vault-door-right {
+  transform: translateX(101%);
+}
+
+.vault-floor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 190px;
+  padding: 22px 30px 20px;
+  border: 1.5px solid rgba(243, 209, 136, 0.6);
+  border-radius: 18px;
+  background: #070A16;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55), 0 0 34px rgba(243, 209, 136, 0.12);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+.vault-stage.is-open .vault-floor {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+.vault-floor-label {
+  color: rgba(243, 209, 136, 0.72);
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vault-floor-number {
+  margin: 4px 0 2px;
+  color: var(--gold-bright);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(4.6rem, 12vw, 7.4rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0.05em 0.05em 0 rgba(255, 62, 147, 0.65);
+}
+
+.vault-floor-sub {
+  color: rgba(255, 247, 232, 0.55);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.vault-reveal {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 940px);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease 0.3s, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+
+.vault-stage.is-open .vault-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.vault-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 7px 13px;
+  border: 1.5px solid rgba(243, 209, 136, 0.42);
+  border-radius: 999px;
+  background: rgba(243, 209, 136, 0.07);
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vault-eyebrow::before {
+  content: "✦";
+  color: var(--hot);
+}
+
+.vault-reveal h2 {
+  margin: 0;
+  color: var(--cloud);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 5.2vw, 4.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.vault-reveal .vault-sub {
+  max-width: 48ch;
+  margin: 12px auto 0;
+  color: rgba(255, 247, 232, 0.8);
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.55;
+}
