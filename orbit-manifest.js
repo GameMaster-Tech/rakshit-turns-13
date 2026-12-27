@@ -6,19 +6,19 @@
   "use strict";
 
   const manifestItems = [
-    ["Curiosity", "Ask the question nobody else thought to ask."],
-    ["A hobby that makes no sense", "Make something just because it is fun."],
-    ["One impossible trick", "Learn it until your friends say “wait, again.”"],
-    ["A book that keeps you up late", "“One more chapter” is a completely valid bedtime."],
-    ["A joke you can barely finish", "The kind that makes you laugh before the punchline."],
-    ["One brave first try", "Try the thing before you feel completely ready."],
-    ["A new friend", "Say hello first. It counts as a superpower."],
-    ["Mud on your shoes", "Go outside. Get happily lost in something real."],
-    ["One spectacular mistake", "It is proof that you tried something interesting."],
-    ["A song on repeat", "Let it soundtrack the whole year. No apologies."],
-    ["A promise to yourself", "Keep it, especially when it is kind."],
-    ["A very serious dessert", "Birthday law says the calories do not count."],
-    ["A whole lot of you", "Loud, curious, funny, and exactly enough."]
+    ["Miami penthouse key", "Top floor. Ocean view. The private elevator only knows your name."],
+    ["A Mercedes-AMG ONE", "Formula 1 brain with number plates. Put it on the wall for now."],
+    ["A Jacob & Co. Bugatti watch", "A tiny Bugatti engine for your wrist. It actually moves."],
+    ["Max Verstappen pace", "Lights out. Full send. Let them chase."],
+    ["A rich imagination", "Big money starts as a big idea. Dream in penthouse sizes."],
+    ["A signature look", "Wear the attitude. Let the room catch up."],
+    ["One very loud “watch this”", "Ego fully charged. Talent arriving right behind it."],
+    ["A black card (the real one comes later)", "Confidence first. The limit is a detail."],
+    ["A private jet daydream", "Window seat, no queue, snack menu on demand."],
+    ["Lights-out reactions", "When the moment starts, be already gone."],
+    ["A single, drama-free life", "No girlfriend, no distractions. Just the next level."],
+    ["A brave first million", "Count the idea first. The zeros will follow."],
+    ["A whole lot of you", "Loud, rich in plans, funny, and exactly enough."]
   ];
 
   const list = document.getElementById("manifestList");
