@@ -16,13 +16,19 @@ Then open <http://localhost:3000>.
 
 ## Files
 
-- `index.html` — page structure and copy
-- `styles.css` — base styles, hero, countdown, and orbit artwork
-- `styles-sections.css` — shared section pieces, manifest, and cake bay
-- `styles-finale.css` — wish machine, letter, footer, and launch dialog
+- `index.html` — page structure, copy, and asset links
+- `styles.css` — base styles, buttons, hero copy, countdown
+- `styles-orbit-art.css` — orbit artwork and ticker
+- `styles-sections.css` — shared section pieces and manifest
+- `styles-cake.css` — cake bay
+- `styles-finale.css` — wish machine, letter, and footer
+- `styles-dialog.css` — launch dialog
 - `styles-motion.css` — animations, responsive rules, and reduced-motion support
-- `orbit-core.js` — starfield, confetti, countdown, and launch dialog
-- `orbit-fun.js` — manifest, cake bay, and wish machine
+- `orbit-core.js` — starfield, confetti, and shared helpers
+- `orbit-countdown.js` — birthday countdown
+- `orbit-launch.js` — launch dialog markup and countdown sequence
+- `orbit-manifest.js` — manifest items and ticker clone
+- `orbit-fun.js` — manifest, cake bay, and wish machine interactions
 - `favicon.svg` — orbit favicon
 
 ## Deploy
