@@ -36,7 +36,7 @@
       manifestText.textContent = "Start stamping. Your orbit kit is waiting.";
     } else if (packed === manifestItems.length) {
       manifestTitle.textContent = "Cargo full. You are cleared for orbit 13.";
-      manifestText.textContent = "Every essential is packed. Go make this year a good one.";
+      manifestText.textContent = "Every essential is packed. Miami is waiting.";
     } else {
       manifestTitle.textContent = packed === 1 ? "One essential packed" : packed + " essentials packed";
       manifestText.textContent =
@@ -161,19 +161,19 @@
      ========================================================= */
 
   const dispatches = [
-    { type: "Birthday dare", kind: "dare", text: "Eat dessert first today. Birthday law is completely on your side." },
-    { type: "Orbit forecast", kind: "forecast", text: "Your year ahead contains: one brilliant idea, two unexpected friendships, and an unreasonable amount of laughter." },
-    { type: "Power-up", kind: "powerup", text: "New ability unlocked: walking into a room and immediately making it more fun." },
-    { type: "Birthday dare", kind: "dare", text: "Send a voice note to a friend. Make it dramatic. Announce that you are thirteen now." },
-    { type: "Orbit forecast", kind: "forecast", text: "A puzzle you cannot solve today will make perfect sense next week. Keep the puzzle." },
-    { type: "Permission slip", kind: "permission", text: "You are officially allowed to be a beginner at something new. No talent required." },
-    { type: "Birthday dare", kind: "dare", text: "Invent a holiday. Name it after yourself. Celebrate it with snacks." },
-    { type: "Power-up", kind: "powerup", text: "Secret weapon: asking for help. Use it whenever. It never runs out." },
-    { type: "Orbit forecast", kind: "forecast", text: "A very good song, a very good book, and one very late night are heading your way." },
-    { type: "Permission slip", kind: "permission", text: "You do not have to be great at everything. You only have to be curious." },
-    { type: "Birthday dare", kind: "dare", text: "Give your next sandwich a ridiculous name and serve it with total confidence." },
-    { type: "Power-up", kind: "powerup", text: "Ability activated: making a boring day interesting with one weirdly specific fact." },
-    { type: "Orbit forecast", kind: "forecast", text: "This is your main-character year. The plot gets good from here." }
+    { type: "Birthday dare", kind: "dare", text: "Order the fanciest dessert on the menu and announce that you are 13 now. The universe is paying." },
+    { type: "Orbit forecast", kind: "forecast", text: "Your year ahead includes a penthouse view, a very loud engine, and a watch that ticks like a race car." },
+    { type: "Power-up", kind: "powerup", text: "New ability unlocked: walking into a room like the rent is already paid." },
+    { type: "Birthday dare", kind: "dare", text: "Send a voice note to a friend. Make it dramatic. Announce that you are 13 and officially too rich for small talk." },
+    { type: "Orbit forecast", kind: "forecast", text: "A Mercedes-AMG ONE will know your name one day. Until then, keep the poster." },
+    { type: "Permission slip", kind: "permission", text: "You are officially allowed to want the Miami penthouse, the Bugatti watch, and the whole skyline. Write the plan down." },
+    { type: "Birthday dare", kind: "dare", text: "Invent a handshake so confident that Max Verstappen would nod at it." },
+    { type: "Power-up", kind: "powerup", text: "Secret weapon: “watch this.” Say it before the trick. Works every time." },
+    { type: "Orbit forecast", kind: "forecast", text: "Lights out and away you go. Your next year starts from pole position." },
+    { type: "Permission slip", kind: "permission", text: "No girlfriend? No drama. You are allowed to be married to the next level for now." },
+    { type: "Birthday dare", kind: "dare", text: "Give your next glass of water a luxury name and sip it like it costs ten thousand dollars." },
+    { type: "Power-up", kind: "powerup", text: "Ability activated: making a boring room feel like a Miami rooftop at sunset." },
+    { type: "Orbit forecast", kind: "forecast", text: "This is your main-character year. The plot gets expensive from here." }
   ];
 
   const transmitBtn = document.getElementById("transmitBtn");
