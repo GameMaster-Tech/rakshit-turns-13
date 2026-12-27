@@ -1,0 +1,198 @@
+/* =========================================================
+   LAUNCH DIALOG
+   ========================================================= */
+
+.launch-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cloud);
+}
+
+.launch-dialog::backdrop {
+  background: rgba(11, 11, 59, 0.86);
+}
+
+.launch-dialog[open] {
+  animation: dialog-in 0.35s ease both;
+}
+
+.launch-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: clamp(24px, 6vw, 64px);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background: radial-gradient(circle at 50% 42%, #4535E0 0%, #261BB2 34%, #120D62 67%, #08082C 100%);
+}
+
+.launch-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.launch-rings {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.launch-rings span {
+  position: absolute;
+  border: 1.5px solid rgba(255, 247, 232, 0.15);
+  border-radius: 50%;
+}
+
+.launch-rings span:nth-child(1) {
+  width: 52vmin;
+  height: 52vmin;
+  border-style: dashed;
+  border-color: rgba(255, 216, 77, 0.35);
+  animation: spin 26s linear infinite;
+}
+
+.launch-rings span:nth-child(2) {
+  width: 78vmin;
+  height: 78vmin;
+  animation: spin-rev 42s linear infinite;
+}
+
+.launch-rings span:nth-child(3) {
+  width: 108vmin;
+  height: 108vmin;
+  border-style: dashed;
+  border-color: rgba(255, 247, 232, 0.12);
+}
+
+.launch-skip {
+  position: absolute;
+  top: clamp(16px, 3vw, 28px);
+  right: clamp(16px, 3vw, 28px);
+  z-index: 10;
+  padding: 10px 16px;
+  border: 1.5px solid rgba(255, 247, 232, 0.36);
+  border-radius: 999px;
+  background: rgba(255, 247, 232, 0.1);
+  color: var(--cloud);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.launch-skip:hover {
+  border-color: var(--cloud);
+  background: rgba(255, 247, 232, 0.18);
+}
+
+.launch-count {
+  position: relative;
+  z-index: 3;
+  padding-right: 0.1em;
+  color: var(--lemon);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(12rem, 36vw, 28rem);
+  line-height: 0.8;
+  letter-spacing: -0.1em;
+  text-shadow: 0.05em 0.05em 0 var(--coral), 0.09em 0.09em 0 var(--ink);
+}
+
+.launch-count.is-popping {
+  animation: count-pop 0.68s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.launch-final {
+  position: relative;
+  z-index: 3;
+  max-width: 980px;
+  padding: 20px 0;
+  animation: final-in 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.launch-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 22px;
+  padding: 8px 15px;
+  border: 1.5px solid rgba(255, 216, 77, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 216, 77, 0.09);
+  color: var(--lemon);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.launch-kicker::before {
+  content: "✦";
+}
+
+.launch-final h2 {
+  margin: 0;
+  color: var(--cloud);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2.55rem, 7.8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.launch-13 {
+  display: inline-block;
+  color: var(--lemon);
+  text-shadow: 0.05em 0.05em 0 var(--coral);
+}
+
+.launch-sub {
+  max-width: 42ch;
+  margin: 24px auto 30px;
+  color: rgba(255, 247, 232, 0.84);
+  font-size: clamp(1.04rem, 1.7vw, 1.24rem);
+  line-height: 1.55;
+}
+
+.launch-continue {
+  font-size: 0.88rem;
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.page-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
