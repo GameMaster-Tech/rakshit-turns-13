@@ -212,7 +212,7 @@
 }
 
 .cake-stage.is-celebrating .cake-assembly {
-  animation: cake-bounce 0.6s cubic-bezier(0.2, 0.8, 2, 1) both;
+  animation: cake-bounce 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .candles {
