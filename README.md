@@ -2,6 +2,8 @@
 
 A birthday present for **Rakshit Khanna**, who turns 13 on 28 December 2026.
 
+**Live site:** <https://rakshit-turns-13.vercel.app>
+
 A single-page, retro-futurist birthday experience with a launch countdown, an interactive 13-item flight manifest, a cake with 13 candles to blow out, a random birthday transmission machine, and a letter for the road.
 
 ## Run it locally
