@@ -4,11 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rakshit Turns 13 · Orbit Thirteen</title>
-<meta name="description" content="A wild little corner of the universe for Rakshit Khanna, who turns 13 on 28 December 2026. Launch the celebration, blow out the candles, and collect a cosmic dispatch.">
+<meta name="description" content="A wild birthday transmission for Rakshit Khanna, who turns 13 on 28 December 2026. Big money plans, Max pace, Miami views, a forbidden vault, 13 candles, and cosmic dispatches.">
 <meta name="theme-color" content="#0B0B3B">
 <meta property="og:title" content="Rakshit Turns 13 · Orbit Thirteen">
-<meta property="og:description" content="Thirteen trips around the sun. Zero signs of slowing down.">
+<meta property="og:description" content="Thirteen trips around the sun. Big money plans. Max pace. Miami views. Open the launch bay.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://rakshit-turns-13.vercel.app/">
+<meta property="og:site_name" content="Orbit Thirteen">
+<meta property="og:image" content="https://rakshit-turns-13.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rakshit Turns 13 — Orbit Thirteen. Big money plans. Max pace. Miami views.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rakshit Turns 13 · Orbit Thirteen">
+<meta name="twitter:description" content="Thirteen trips around the sun. Big money plans. Max pace. Miami views. Open the launch bay.">
+<meta name="twitter:image" content="https://rakshit-turns-13.vercel.app/og-image.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +29,14 @@
 <link rel="stylesheet" href="styles-sections.css">
 <link rel="stylesheet" href="styles-cake.css">
 <link rel="stylesheet" href="styles-finale.css">
+<link rel="stylesheet" href="styles-vault.css">
+<link rel="stylesheet" href="styles-vault-dialog.css">
+<link rel="stylesheet" href="styles-vault-list.css">
 <link rel="stylesheet" href="styles-dialog.css">
 <link rel="stylesheet" href="styles-motion.css">
 <script src="orbit-core.js" defer>
+</script>
+<script src="orbit-vault-markup.js" defer>
 </script>
 <script src="orbit-countdown.js" defer>
 </script>
@@ -29,6 +45,8 @@
 <script src="orbit-manifest.js" defer>
 </script>
 <script src="orbit-fun.js" defer>
+</script>
+<script src="orbit-vault.js" defer>
 </script>
 </head>
 <body>
@@ -46,6 +64,7 @@
 <a href="#manifest">Manifest</a>
 <a href="#cake">Cake bay</a>
 <a href="#wishes">Transmissions</a>
+<a href="#vault">The vault</a>
 </div>
 <span class="nav-chip">28 · 12 · 2026</span>
 </nav>
@@ -58,7 +77,7 @@
 <span class="hero-line">enters a <span class="orbit-word">brand new orbit.</span>
 </span>
 </h1>
-<p class="hero-lead">Thirteen trips around the sun. Zero signs of slowing down. Buckle up — this year is yours.</p>
+<p class="hero-lead">Thirteen trips around the sun. Zero signs of slowing down. Big money plans. Max pace. Miami views. Buckle up — this year is yours.</p>
 <div class="hero-actions">
 <button class="btn btn-primary" id="launchBtn" type="button">
 <span>Launch the celebration</span>
@@ -93,50 +112,11 @@
 <p class="countdown-unlocked" id="countdownUnlocked" hidden>Level 13 unlocked. Happy birthday, Rakshit.</p>
 </div>
 </div>
-<div class="hero-art" aria-hidden="true">
-<div class="orbit-panel">
-<div class="orbit-ring orbit-ring-a">
-</div>
-<div class="orbit-ring orbit-ring-b">
-</div>
-<div class="orbit-ring orbit-ring-c">
-</div>
-<span class="orbit-dot dot-a">
-</span>
-<span class="orbit-dot dot-b">
-</span>
-<span class="orbit-dot dot-c">
-</span>
-<span class="orbit-comet">
-</span>
-<span class="orbit-note note-a">big ideas</span>
-<span class="orbit-note note-b">loud laughs</span>
-<span class="orbit-note note-c">good chaos</span>
-<span class="orbit-note note-d">cake, obviously</span>
-<div class="big-13">13</div>
-<div class="orbit-caption">
-<span>Orbit</span>
-<span>No. 13</span>
-</div>
-</div>
-</div>
+<div class="hero-art" aria-hidden="true"></div>
 </div>
 <div class="ticker" aria-hidden="true">
 <div class="ticker-track">
-<div class="ticker-group">
-<span>Happy birthday Rakshit</span>
-<span class="ticker-star">✦</span>
-<span>Orbit 13 has begun</span>
-<span class="ticker-star">✦</span>
-<span>Thirteen is a big deal</span>
-<span class="ticker-star">✦</span>
-<span>Cake is a food group</span>
-<span class="ticker-star">✦</span>
-<span>Big ideas incoming</span>
-<span class="ticker-star">✦</span>
-<span>Make it a good year</span>
-<span class="ticker-star">✦</span>
-</div>
+<div class="ticker-group"></div>
 </div>
 </div>
 </section>
@@ -198,19 +178,7 @@
 <div class="cake-assembly" id="cakeAssembly">
 <div class="candles" id="candles">
 </div>
-<div class="cake-frosting" aria-hidden="true">
 </div>
-<div class="cake-layer-top" aria-hidden="true">
-</div>
-<div class="cake-layer-bottom" aria-hidden="true">
-<span class="cake-badge">13</span>
-</div>
-<div class="cake-plate" aria-hidden="true">
-</div>
-</div>
-<span class="stage-sparkle sparkle-a" aria-hidden="true">✦</span>
-<span class="stage-sparkle sparkle-b" aria-hidden="true">✦</span>
-<span class="stage-sparkle sparkle-c" aria-hidden="true">✦</span>
 </div>
 </div>
 </section>
@@ -267,7 +235,8 @@
 <p class="letter-opener">
 <span class="dropcap">R</span>akshit, thirteen is a big door.</p>
 <p>Behind it are new friends, harder puzzles, louder laughs, and a few things you have not tried yet. You do not have to have it all figured out. Nobody does, even the people who look like they do.</p>
-<p>Stay curious. Be kind, especially to yourself. Make things that did not exist yesterday. Use the good plates. Take the silly photo. And when the year gets messy — because some of it will — remember that you are loved, you are fun, and you are just getting started.</p>
+<p>Dream huge. Picture the Miami penthouse, the Mercedes-AMG ONE, the watch, the whole skyline. Then put in the work that turns a dream into a plan. Stay curious. Be kind, especially to yourself. Make things that did not exist yesterday. Use the good plates. Take the silly photo. Keep your confidence high and your heart open.</p>
+<p>And when the year gets messy — because some of it will — remember that you are loved, you are fun, and you are just getting started. Single, fearless, and faster than ever.</p>
 <p>Thirteen trips around the sun is only the beginning of the trip. The whole universe is rooting for you.</p>
 <div class="letter-signoff">
 <span>With love and a galaxy of good wishes,</span>
